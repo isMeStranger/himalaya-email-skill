@@ -1,0 +1,16 @@
+name: test
+on: [push, pull_request]
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Himalaya v3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R pimalaya/himalaya -p 'himalaya.x86_64-linux.tgz'
+          tar xzf himalaya.x86_64-linux.tgz
+          install -m 755 himalaya /usr/local/bin/himalaya
+          himalaya --version
+      - run: python3 tests/test_skill.py

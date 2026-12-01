@@ -1,0 +1,23 @@
+# Himalaya v3 config for Gmail (IMAP read + SMTP 587 send).
+# 1. Copy to ~/.config/himalaya/config.toml and chmod 600.
+# 2. Replace EMAIL_ADDRESS, YOUR NAME and PASSWORD_FILE (absolute path).
+# 3. Put the 16-letter Gmail app password alone in PASSWORD_FILE (chmod 600).
+[accounts.gmail]
+default = true
+email = "EMAIL_ADDRESS"
+display-name = "YOUR NAME"
+message.send.save-copy = false            # Gmail's SMTP already files the sent copy
+envelope.list.page-size = 10
+
+mailbox.alias.sent = "[Gmail]/Sent Mail"
+mailbox.alias.drafts = "[Gmail]/Drafts"
+mailbox.alias.trash = "[Gmail]/Trash"
+
+imap.server = "imap.gmail.com"            # implicit TLS on 993
+imap.sasl.plain.username = "EMAIL_ADDRESS"
+imap.sasl.plain.password.command = "cat PASSWORD_FILE"
+
+smtp.server = "smtp://smtp.gmail.com:587" # STARTTLS; works where 465 and 25 are blocked
+smtp.starttls = true
+smtp.sasl.plain.username = "EMAIL_ADDRESS"
+smtp.sasl.plain.password.command = "cat PASSWORD_FILE"
