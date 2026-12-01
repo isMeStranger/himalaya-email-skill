@@ -75,5 +75,6 @@ Body text: write it to a temp file and use `--body-file` (no quoting problems). 
 ## Gmail notes
 - IMAP `imap.gmail.com` (993). SMTP `smtp://smtp.gmail.com:587` + `smtp.starttls = true` works where hosts block 25/465 (e.g. Hetzner).
 - Gmail files a copy of SMTP-sent mail itself: keep `message.send.save-copy = false`, or Sent gets duplicates.
-- Mailbox aliases map `sent`, `drafts`, `trash` to `[Gmail]/...`. Needs 2-Step Verification + an app password.
+- Himalaya finds `sent`, `drafts`, `trash` itself (IMAP SPECIAL-USE). Don't hard-code `[Gmail]/...` names: they follow the
+  Gmail language (UK English has `[Gmail]/Bin`, not Trash), and a wrong one breaks delete. Needs 2-Step Verification + an app password.
 - Docs: `himalaya <command> --help`, https://github.com/pimalaya/himalaya (MIGRATION.md for 2.x users).

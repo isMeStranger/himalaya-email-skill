@@ -9,10 +9,6 @@ display-name = "YOUR NAME"
 message.send.save-copy = false            # Gmail's SMTP already files the sent copy
 envelope.list.page-size = 10
 
-mailbox.alias.sent = "[Gmail]/Sent Mail"
-mailbox.alias.drafts = "[Gmail]/Drafts"
-mailbox.alias.trash = "[Gmail]/Trash"
-
 imap.server = "imap.gmail.com"            # implicit TLS on 993
 imap.sasl.plain.username = "EMAIL_ADDRESS"
 imap.sasl.plain.password.command = "cat PASSWORD_FILE"

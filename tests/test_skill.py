@@ -93,6 +93,7 @@ class TestSkill(unittest.TestCase):
         self.assertIn("smtp://smtp.gmail.com:587", TEMPLATE)
         self.assertIn("smtp.starttls = true", TEMPLATE)
         self.assertNotRegex(TEMPLATE, r"password\.raw")
+        self.assertNotIn("mailbox.alias.", TEMPLATE)  # names differ by Gmail language; SPECIAL-USE finds them
         with tempfile.TemporaryDirectory() as tmp:
             r = run("account", "list", "--json", config=offline_config(tmp))
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
