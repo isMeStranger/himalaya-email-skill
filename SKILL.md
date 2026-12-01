@@ -65,6 +65,9 @@ Body text: write it to a temp file and use `--body-file` (no quoting problems). 
 ## Errors (JSON `code` field; exit 1 = failure, 3 = some items failed)
 - "No configuration found" / `account-missing` → not set up; tell the user, don't create one yourself.
 - `permission-denied` → wrong or revoked password. `rate-limited` → provider quota; wait.
+- Login failures can come with `"code": null`: read the `error` text. On Gmail, "Application-specific password required"
+  (IMAP `NO`, SMTP `534 5.7.9`) means the normal password was used: the user must create an app password.
+  Changing the Google password revokes every app password.
 - `recipient-refused` → bad address. `message-not-found` → wrong id or wrong `-m` mailbox.
 - `search-invalid` → fix the query (see the search language). `capability-missing` → not on this backend.
 - Schemas: `himalaya json-schema himalaya-error`, `himalaya json-schema himalaya-envelope-list`.
